@@ -1,0 +1,30 @@
+from googleapiclient.discovery import build
+
+API_KEY = "YOUR_API_KEY"
+
+youtube = build("youtube", "v3", developerKey=API_KEY)
+
+video_id = "VIDEO_ID"
+
+request = youtube.videos().list(
+    part="snippet,statistics",
+    id=video_id
+)
+
+response = request.execute()
+
+video = response["items"][0]
+
+title = video["snippet"]["title"]
+views = int(video["statistics"].get("viewCount", 0))
+likes = int(video["statistics"].get("likeCount", 0))
+comments = int(video["statistics"].get("commentCount", 0))
+
+print("Title:", title)
+print("Views:", views)
+print("Likes:", likes)
+print("Comments:", comments)
+
+engagement_rate = ((likes + comments) / views) * 100
+
+print(f"Engagement Rate: {engagement_rate:.2f}%")
